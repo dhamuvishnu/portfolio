@@ -5,19 +5,81 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vishnu D. | Full-Stack Web Developer</title>
     <link rel="stylesheet" href="style.css">
-    <!-- Google Fonts -->
+    <!-- Google Fonts: GTA-Inspired Condensed Display + Clean UI + Monospace -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
     <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body>
+<body class="entrance-locked">
 
-    <!-- Navbar -->
+    <!-- ==================================================
+         GTA 6 ANIMATED CHARACTER ENTRANCE SPLASH SCREEN
+         ================================================== -->
+    <div id="gta-entrance" class="gta-entrance-overlay">
+        <div class="entrance-bg-grid"></div>
+        <div class="entrance-sun-orb"></div>
+
+        <div class="entrance-stage">
+            <!-- Left: Animated Portrait Card -->
+            <div class="entrance-portrait-wrap">
+                <div class="entrance-frame-glow"></div>
+                <img src="vishnu_profile.jpg" alt="Vishnu D." class="entrance-photo">
+                <div class="entrance-tag-top">LEONIDA // CHENNAI SECTOR</div>
+                <div class="entrance-tag-bottom">CLASS: FULL-STACK ARCHITECT</div>
+            </div>
+
+            <!-- Right: GTA 6 Character Intro & Loading Bar -->
+            <div class="entrance-info">
+                <span class="entrance-kicker">GRAND PORTFOLIO VI &bull; STORY MODE</span>
+                <h1 class="entrance-name">VISHNU D.</h1>
+                <p class="entrance-role">FULL-STACK WEB DEVELOPER &bull; B.TECH IT</p>
+                <p class="entrance-quote">"Building robust, scalable, and data-driven web applications from frontend to backend."</p>
+
+                <div class="entrance-loader-box">
+                    <div class="loader-meta">
+                        <span id="loader-status-text">INITIALIZING SYSTEM ARCHITECTURE...</span>
+                        <span id="loader-percent">0%</span>
+                    </div>
+                    <div class="loader-track">
+                        <div id="loader-fill" class="loader-fill"></div>
+                    </div>
+                </div>
+
+                <button id="enter-portfolio-btn" class="btn-pill-3d entrance-enter-btn">
+                    <i class="fa-solid fa-play"></i> ENTER PORTFOLIO
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- GTA Vice City Scanline & Atmospheric Overlay -->
+    <div class="vice-scanlines"></div>
+
+    <!-- Mission Passed Toast Notification -->
+    <div id="mission-toast" class="mission-toast">
+        <span class="mission-title">MISSION PASSED!</span>
+        <span class="mission-sub">RESPECT +100 &bull; CONNECTION INITIATED</span>
+    </div>
+
+    <!-- Navbar with Live Wanted Level HUD -->
     <nav class="navbar">
         <div class="nav-container">
             <a href="#" class="logo">VD<span>.portfolio</span></a>
+            
+            <!-- GTA Wanted Stars HUD (Lights up on scroll) -->
+            <div class="wanted-hud" title="Scroll Progress Wanted Level">
+                <span class="hud-label">LVL</span>
+                <div class="wanted-stars" id="wanted-stars">
+                    <i class="fa-solid fa-star active"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+            </div>
+
             <ul class="nav-links">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#about">About</a></li>
@@ -37,25 +99,29 @@
 
     <!-- Hero Section -->
     <section id="home" class="hero-section">
+        <div class="vice-sun-glow"></div>
         <div class="container hero-grid">
             <div class="hero-text">
-                <h1 class="glitch-text">Vishnu D.</h1>
+                <div class="location-tag"><i class="fa-solid fa-location-crosshairs"></i> CHENNAI // VICE SECTOR VI</div>
+                <h1 class="vice-title" data-text="VISHNU D.">Vishnu D.</h1>
                 <h2>Full-Stack Web Developer</h2>
                 <p class="subheadline">Building robust, scalable, and data-driven web applications from frontend to backend.</p>
                 
                 <!-- Updated 3D Pill Button Layout Block -->
                 <div class="hero-ctas">
-                    <a href="#portfolio" class="btn-pill-3d btn-work-pill">View My Work</a>
-                    <a href="vishnu_resume.pdf" target="_blank" class="btn-pill-3d btn-resume-pill">View Resume</a>
+                    <a href="#portfolio" class="btn-pill-3d btn-work-pill"><i class="fa-solid fa-bolt"></i> View My Work</a>
+                    <a href="vishnu_resume.pdf" target="_blank" id="resume-btn" class="btn-pill-3d btn-resume-pill"><i class="fa-solid fa-file-shield"></i> View Resume</a>
                 </div>
             </div>
             
             <!-- Updated Circular Frame Layout Block -->
             <div class="hero-visual">
                 <div class="profile-frame circle-frame">
+                    <div class="vice-ring-outer"></div>
                     <div class="profile-placeholder circle-placeholder">
-                        <img src="IMG_20260718_121938.jpg" alt="Profile" class="profile-img circle-img">
+                        <img src="vishnu_profile.jpg" alt="Profile" class="profile-img circle-img">
                     </div>
+                    <div class="hud-badge-corner">STATUS: ONLINE</div>
                 </div>
             </div>
         </div>
@@ -64,15 +130,34 @@
     <!-- About Me Section -->
     <section id="about" class="about-section">
         <div class="container">
-            <h2 class="section-title">About Me</h2>
+            <div class="section-header-wrap">
+                <span class="section-kicker">// 01. CHARACTER PROFILE</span>
+                <h2 class="section-title">About Me</h2>
+            </div>
             <div class="about-grid">
                 <div class="about-bio">
                     <p>I am a forward-thinking developer driven by a passion for systems architecture, complex backend logic, and end-to-end web applications. I thrive on managing relational databases and crafting seamless digital tools that turn data complexities into clean user experiences.</p>
                     <p>Whether optimizing server-side connections or building clean, high-performance UI designs, I focus on security, structural integrity, and clean code principles.</p>
+
+                    <!-- GTA Character Stat Bars -->
+                    <div class="gta-stats-box">
+                        <div class="stat-row">
+                            <span>BACKEND ARCHITECTURE</span>
+                            <div class="stat-bar"><div class="stat-fill" style="width: 92%;"></div></div>
+                        </div>
+                        <div class="stat-row">
+                            <span>DATABASE ENGINEERING</span>
+                            <div class="stat-bar"><div class="stat-fill" style="width: 90%;"></div></div>
+                        </div>
+                        <div class="stat-row">
+                            <span>FRONTEND UI/UX</span>
+                            <div class="stat-bar"><div class="stat-fill" style="width: 85%;"></div></div>
+                        </div>
+                    </div>
                 </div>
                 <div class="about-education">
-                    <h3>Education</h3>
-                    <div class="education-card">
+                    <h3><i class="fa-solid fa-graduation-cap"></i> Education</h3>
+                    <div class="education-card vice-card">
                         <div class="card-glow"></div>
                         <span class="date-badge">2024 - 2028 (Expected)</span>
                         <h4>B.Tech in Information Technology</h4>
@@ -87,11 +172,14 @@
     <!-- Core Skills Section -->
     <section id="skills" class="skills-section">
         <div class="container">
-            <h2 class="section-title">Skills & Expertise</h2>
+            <div class="section-header-wrap">
+                <span class="section-kicker">// 02. TECH LOADOUT</span>
+                <h2 class="section-title">Skills & Expertise</h2>
+            </div>
             <div class="skills-grid">
                 <!-- Frontend -->
-                <div class="skill-category">
-                    <h3>Frontend</h3>
+                <div class="skill-category vice-card">
+                    <h3><i class="fa-solid fa-display"></i> Frontend</h3>
                     <div class="badges-container">
                         <div class="tech-badge"><i class="fa-brands fa-html5 text-orange"></i> HTML5</div>
                         <div class="tech-badge"><i class="fa-brands fa-css3-alt text-blue"></i> CSS3</div>
@@ -99,21 +187,21 @@
                     </div>
                 </div>
                 <!-- Backend -->
-                <div class="skill-category">
-                    <h3>Backend & Server-side</h3>
+                <div class="skill-category vice-card">
+                    <h3><i class="fa-solid fa-server"></i> Backend & Server-side</h3>
                     <div class="badges-container">
                         <div class="tech-badge"><i class="fa-brands fa-php text-purple"></i> PHP</div>
                         <div class="tech-badge"><i class="fa-solid fa-server text-gray"></i> Classic ASP</div>
                     </div>
                 </div>
                 <!-- Database -->
-                <div class="skill-category">
-                    <h3>Database Management</h3>
+                <div class="skill-category vice-card">
+                    <h3><i class="fa-solid fa-database"></i> Database Management</h3>
                     <div class="badges-container">
                         <div class="tech-badge"><i class="fa-solid fa-database text-cyan"></i> Oracle 19c</div>
                         <div class="tech-badge"><i class="fa-solid fa-square-terminal text-teal"></i> SQL Developer</div>
-                        <div class="tech-badge"><i class="fa-solid fa-network-wired"></i> Schema Architecture</div>
-                        <div class="tech-badge"><i class="fa-solid fa-shield-halved"></i> Secure DB Connections</div>
+                        <div class="tech-badge"><i class="fa-solid fa-network-wired text-pink"></i> Schema Architecture</div>
+                        <div class="tech-badge"><i class="fa-solid fa-shield-halved text-cyan"></i> Secure DB Connections</div>
                     </div>
                 </div>
             </div>
@@ -123,24 +211,27 @@
     <!-- Services Section -->
     <section id="services" class="services-section">
         <div class="container">
-            <h2 class="section-title">Professional Services</h2>
+            <div class="section-header-wrap">
+                <span class="section-kicker">// 03. AVAILABLE CONTRACTS</span>
+                <h2 class="section-title">Professional Services</h2>
+            </div>
             <div class="services-grid">
-                <div class="service-card">
+                <div class="service-card vice-card">
                     <i class="fa-solid fa-laptop-code service-icon"></i>
                     <h3>Dynamic UI Design</h3>
                     <p>Crafting sleek, modern responsive user interfaces configured for ultimate layout precision across devices.</p>
                 </div>
-                <div class="service-card">
+                <div class="service-card vice-card">
                     <i class="fa-solid fa-gears service-icon"></i>
                     <h3>Backend API Logic</h3>
                     <p>Developing structural server-side processing mechanisms that handle data operations securely and efficiently.</p>
                 </div>
-                <div class="service-card">
+                <div class="service-card vice-card">
                     <i class="fa-solid fa-database service-icon"></i>
                     <h3>Database Integration</h3>
                     <p>Designing structured relational schemas, safe queries, and persistent connection handling for enterprise scale.</p>
                 </div>
-                <div class="service-card">
+                <div class="service-card vice-card">
                     <i class="fa-solid fa-window-restore service-icon"></i>
                     <h3>Management Portals</h3>
                     <p>Building extensive multi-role internal dashboards, admin panel frameworks, and complex administrative tools.</p>
@@ -152,10 +243,13 @@
     <!-- Portfolio / Projects Section -->
     <section id="portfolio" class="portfolio-section">
         <div class="container">
-            <h2 class="section-title">Featured Project</h2>
-            <div class="project-deep-dive">
+            <div class="section-header-wrap">
+                <span class="section-kicker">// 04. FEATURED OPERATION</span>
+                <h2 class="section-title">Featured Project</h2>
+            </div>
+            <div class="project-deep-dive vice-card">
                 <div class="project-header">
-                    <span class="project-tag">Flagship Full-Stack System</span>
+                    <span class="project-tag"><i class="fa-solid fa-star"></i> Flagship Full-Stack System</span>
                     <h3>Township Management Portal</h3>
                 </div>
                 <div class="project-body">
@@ -191,6 +285,7 @@
                 
                 <!-- Left Panel: Text & Metadata Details -->
                 <div class="contact-info-panel">
+                    <span class="section-kicker">// 05. OPEN CHANNEL</span>
                     <h2>Let's collaborate on a project!</h2>
                     <p class="contact-subtext">I am actively hunting for tech internships around Chennai. Drop a line if you have an opening or want to chat code.</p>
                     
@@ -213,7 +308,7 @@
                 </div>
 
                 <!-- Right Panel: Functional Input Form -->
-                <form class="contact-form-panel" action="https://formsubmit.co/dhamuvishnu12@gmail.com" method="POST">
+                <form id="vice-contact-form" class="contact-form-panel" action="https://formsubmit.co/dhamuvishnu12@gmail.com" method="POST">
                     <div class="form-group">
                         <input type="text" id="name" name="name" placeholder="Your Name" required>
                     </div>
@@ -225,6 +320,9 @@
                     </div>
                     <button type="submit" class="btn-submit-cyan">Send Message</button>
                 </form>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Vishnu D. // Vice Edition Portfolio. All Rights Reserved.</p>
             </div>
         </div>
     </footer>
